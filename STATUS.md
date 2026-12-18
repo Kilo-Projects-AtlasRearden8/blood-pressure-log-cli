@@ -10,7 +10,7 @@ Files:
 - `bp_log.py` — CLI module: add, list, summary, categories commands
 - `conftest.py` — pytest path setup
 - `tests/test_bp_log.py` — 11 automated tests
-- `README.md` — usage instructions and Asdale Dynamics, LLC credit
+- `README.md` — beginner-friendly usage instructions with copy-paste commands, example output, and Asdale Dynamics, LLC credit
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - `idea.md` — problem framing with VERDICT: BUILD
 - `.gitignore` — excludes pycache and storage data
@@ -35,10 +35,10 @@ Use `--storage <path>` to log to a different JSON file. Default storage is
   and print the "Education only. Not medical advice." disclaimer
 - LICENSE copyright line is exactly: Copyright (c) 2026 Asdale Dynamics, LLC
 - README.md credits Asdale Dynamics, LLC
-- README.md contains a Usage section with copy-paste commands
+- README.md contains a Usage section with copy-paste commands and example output
 - No stubs, TODOs, placeholder content, secrets, API keys, or personal data
 - No `.github/workflows` files
-- Git initialized and committed locally (2 commits); never pushed
+- Git initialized and committed locally (3 commits); never pushed
 
 ## Known gaps
 

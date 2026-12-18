@@ -1,48 +1,110 @@
 # Blood Pressure Log CLI
 
-A small, local-first Python command-line tool for logging blood pressure
-readings. Built and maintained by **Asdale Dynamics, LLC** (Indiana) as
-beginner-friendly, education-only health admin software.
+A small, friendly command-line tool for logging your blood pressure readings at
+home. Built by **Asdale Dynamics, LLC** as education-only health admin software
+— plain English, step by step, never condescending.
 
-**Education only. Not medical advice.** This tool helps people see patterns
-in their own readings. It is not a diagnosis, and it is not a substitute for
-a clinician. Consult a medical professional before making health decisions.
+**Education only. Not medical advice.** This tool helps you see patterns in
+your own readings. It is not a diagnosis, and it is not a substitute for a
+clinician. Please talk with your medical professional before making any health
+decisions.
+
+## Why this exists
+
+If you track your blood pressure on paper, you probably know the feeling: the
+notebook fills up, but by the time your next appointment rolls around, the
+patterns are hard to see. Did your readings creep up after a salty weekend? Are
+Monday mornings consistently higher? This tool stores each reading locally with
+a simple category flag so you can spot trends yourself — no account, no cloud,
+no internet required.
 
 ## Usage
 
-Run with Python 3. No installation or account required.
+You need Python 3. Nothing else to install, no account to create.
 
-Add a reading:
+### Add a reading
+
 ```
 python3 bp_log.py add --systolic 120 --diastolic 80 --pulse 72 --notes "morning"
 ```
 
-List all stored readings:
+Example output:
+
+```
+2026-12-18T12:27:50 - 120/80, pulse 72 [Stage 1] | morning
+Education only. Not medical advice. Consult a clinician.
+```
+
+- `--systolic` and `--diastolic` are required.
+- `--pulse` and `--notes` are optional.
+
+### See all your readings
+
 ```
 python3 bp_log.py list
 ```
 
-Show a summary report with averages and category counts:
+Example output:
+
+```
+1. 2026-12-18T12:27:50 - 120/80, pulse 72 [Stage 1] | morning
+2. 2026-12-18T12:27:50 - 150/95 [Stage 2] | afternoon
+```
+
+### Get a summary report
+
 ```
 python3 bp_log.py summary
 ```
 
-Show the blood-pressure category reference:
+Example output:
+
+```
+Total readings: 2
+First: 2026-12-18T12:27:50
+Last: 2026-12-18T12:27:50
+Average: 135.0/87.5 (systolic range 120-150, diastolic range 80-95)
+By category:
+  Hypertensive Crisis: 0
+  Stage 2: 1
+  Stage 1: 1
+  Elevated: 0
+  Normal: 0
+Education only. Not medical advice. Consult a clinician.
+```
+
+### See the category reference
+
 ```
 python3 bp_log.py categories
 ```
 
-Use a different storage file (useful for testing or multiple logs):
+This shows what each category means, in plain English.
+
+### Use a different storage file
+
+By default, readings are saved to `~/.bp_log/readings.json`. To use another
+file (handy for testing or keeping separate logs):
+
 ```
 python3 bp_log.py --storage /path/to/readings.json add --systolic 110 --diastolic 70
 ```
 
 ## How it works
 
-Readings are stored locally in a JSON file (default: `~/.bp_log/readings.json`).
-Nothing is sent over the network, and no account is needed. Each reading is
-tagged with an education-only category (Normal, Elevated, Stage 1, Stage 2,
-Hypertensive Crisis) so you can spot patterns at a glance.
+Every reading you add is saved to a local JSON file. Nothing is sent over the
+network, and no account is needed. Each reading is tagged with an
+education-only category:
+
+- **Normal** — below 120/80
+- **Elevated** — 120-129 over below 80
+- **Stage 1** — 130-139 over 80-89
+- **Stage 2** — 140 or higher over 90 or higher
+- **Hypertensive Crisis** — higher than 180 over 120
+
+The summary command shows your average, range, and how many readings fall into
+each category, so patterns are easier to spot than flipping through a paper
+notebook.
 
 ## Credit
 
